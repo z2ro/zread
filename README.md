@@ -1,1 +1,32 @@
 # zread
+
+MVP de leitura dinâmica em React + TypeScript. O usuário cola um texto, lê em modo RSVP, ajusta velocidade e fonte, alterna tema, acompanha progresso e salva textos/resumos no `localStorage`.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+
+## Como rodar com Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Depois de subir o container, acesse:
+
+```text
+http://localhost:5173
+```
+
+O container expõe a porta `5173` e inicia o Vite com `npm run dev -- --host 0.0.0.0` para aceitar conexões externas ao container.
+
+## Scripts
+
+- `npm run dev`: inicia o servidor Vite em modo desenvolvimento.
+- `npm run build`: valida TypeScript e gera o build de produção.
+- `npm run lint`: executa ESLint.
+- `npm run preview`: serve o build gerado localmente.
