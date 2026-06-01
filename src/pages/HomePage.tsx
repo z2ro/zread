@@ -17,16 +17,18 @@ interface HomePageProps {
 export function HomePage({ settings, library, onSettingsChange, onStart, onOpenSaved }: HomePageProps) {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [pdfError, setPdfError] = useState('');
   const wordCount = useMemo(() => tokenizeText(content).length, [content]);
   const canStart = wordCount > 0;
 
   const handlePdfTextExtracted = (text: string, extractedTitle?: string) => {
     setContent(text);
-    setPdfError('');
     if (extractedTitle) {
       setTitle(extractedTitle);
     }
+  };
+
+  const handlePdfError = (message: string) => {
+    console.warn('[zread:pdf] Import error shown to user:', message);
   };
 
   return (
@@ -58,8 +60,7 @@ export function HomePage({ settings, library, onSettingsChange, onStart, onOpenS
           />
         </label>
 
-        <PdfImporter onTextExtracted={handlePdfTextExtracted} onError={setPdfError} />
-        {pdfError ? <p className="form-error" role="alert">{pdfError}</p> : null}
+        <PdfImporter onTextExtracted={handlePdfTextExtracted} onError={handlePdfError} />
 
         <label className="field-label">
           Texto

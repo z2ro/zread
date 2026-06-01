@@ -11,7 +11,7 @@ npm run dev
 
 ## Importação de PDF
 
-Na tela inicial, use **Importar PDF** para selecionar um arquivo `.pdf` local. A extração acontece inteiramente no navegador com `pdfjs-dist`: o arquivo é lido como `ArrayBuffer`, cada página é processada com `getTextContent()` e o texto extraído preenche automaticamente o editor e o título com o nome do arquivo.
+Na tela inicial, use **Importar PDF** para selecionar um arquivo `.pdf` local. A extração acontece inteiramente no navegador com `pdfjs-dist`: o arquivo é lido como `ArrayBuffer`, cada página é processada com `getTextContent()` e o texto extraído preenche automaticamente o editor e o título com o nome do arquivo. O worker do PDF.js é carregado pelo Vite via `pdfjs-dist/build/pdf.worker.mjs?url`, e o console registra versão do PDF.js, URL do worker, nome/tamanho do arquivo, quantidade de páginas e caracteres extraídos para facilitar diagnóstico.
 
 Limitações atuais:
 

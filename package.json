@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "react": "latest",
-    "pdfjs-dist": "latest",
+    "pdfjs-dist": "5.4.149",
     "react-dom": "latest"
   },
   "devDependencies": {

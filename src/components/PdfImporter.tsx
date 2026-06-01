@@ -3,34 +3,58 @@ import { extractTextFromPdf } from '../utils/pdf';
 import { Button } from './Button';
 
 type ImportStatus = 'idle' | 'loading' | 'success' | 'error';
+type PdfErrorKind = 'invalid' | 'empty' | 'technical' | 'unknown';
 
 interface PdfImporterProps {
   onTextExtracted: (text: string, title?: string) => void;
   onError: (message: string) => void;
 }
 
+interface PdfErrorMessage {
+  kind: PdfErrorKind;
+  title: string;
+  description: string;
+}
+
+const PDF_ERROR_MESSAGES: Record<string, PdfErrorMessage> = {
+  INVALID_FILE_TYPE: {
+    kind: 'invalid',
+    title: 'PDF inválido',
+    description: 'Selecione um arquivo PDF válido.',
+  },
+  NO_EXTRACTABLE_TEXT: {
+    kind: 'empty',
+    title: 'PDF sem texto extraível',
+    description: 'Não foi possível extrair texto deste PDF. Ele pode ser escaneado, protegido ou baseado em imagem.',
+  },
+  PDF_EXTRACTION_FAILED: {
+    kind: 'technical',
+    title: 'Falha técnica na leitura',
+    description: 'Não foi possível ler este PDF. Tente outro arquivo ou cole o texto manualmente.',
+  },
+};
+
 function titleFromPdfName(fileName: string): string {
   return fileName.replace(/\.pdf$/i, '').trim();
 }
 
-function getFriendlyError(error: unknown): string {
-  const fallback = 'Não foi possível ler este PDF. Tente outro arquivo ou cole o texto manualmente.';
-
-  if (!(error instanceof Error) || !error.message) {
-    return fallback;
+function getPdfErrorMessage(error: unknown): PdfErrorMessage {
+  if (error instanceof Error && PDF_ERROR_MESSAGES[error.message]) {
+    return PDF_ERROR_MESSAGES[error.message];
   }
 
-  if (error.message.startsWith('Selecione') || error.message.startsWith('Não foi possível extrair texto')) {
-    return error.message;
-  }
-
-  return fallback;
+  return {
+    kind: 'unknown',
+    title: 'Erro inesperado',
+    description: 'Erro inesperado ao importar PDF.',
+  };
 }
 
 export function PdfImporter({ onTextExtracted, onError }: PdfImporterProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [status, setStatus] = useState<ImportStatus>('idle');
   const [fileName, setFileName] = useState('');
+  const [errorMessage, setErrorMessage] = useState<PdfErrorMessage | null>(null);
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -41,6 +65,7 @@ export function PdfImporter({ onTextExtracted, onError }: PdfImporterProps) {
     }
 
     setFileName(file.name);
+    setErrorMessage(null);
     setStatus('loading');
 
     try {
@@ -48,9 +73,10 @@ export function PdfImporter({ onTextExtracted, onError }: PdfImporterProps) {
       setStatus('success');
       onTextExtracted(text, titleFromPdfName(file.name));
     } catch (error) {
-      const message = getFriendlyError(error);
+      const nextErrorMessage = getPdfErrorMessage(error);
       setStatus('error');
-      onError(message);
+      setErrorMessage(nextErrorMessage);
+      onError(nextErrorMessage.description);
     }
   };
 
@@ -63,7 +89,12 @@ export function PdfImporter({ onTextExtracted, onError }: PdfImporterProps) {
         {fileName ? <p className="file-name">Arquivo: {fileName}</p> : null}
         {status === 'loading' ? <p className="status-message">Extraindo texto do PDF...</p> : null}
         {status === 'success' ? <p className="status-message success-message">Texto extraído e inserido no editor.</p> : null}
-        {status === 'error' ? <p className="status-message error-message">Não foi possível importar este PDF.</p> : null}
+        {status === 'error' && errorMessage ? (
+          <div className={`pdf-error pdf-error-${errorMessage.kind}`} role="alert">
+            <strong>{errorMessage.title}</strong>
+            <p>{errorMessage.description}</p>
+          </div>
+        ) : null}
       </div>
 
       <input ref={inputRef} className="visually-hidden" type="file" accept="application/pdf,.pdf" onChange={handleFileChange} />

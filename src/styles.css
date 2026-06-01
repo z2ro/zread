@@ -384,8 +384,7 @@ textarea:focus {
 }
 
 .file-name,
-.status-message,
-.form-error {
+.status-message {
   margin-top: 10px;
   font-weight: 800;
 }
@@ -398,9 +397,19 @@ textarea:focus {
   color: #22c55e;
 }
 
-.error-message,
-.form-error {
+.pdf-error {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(251, 113, 133, 0.38);
+  border-radius: 16px;
+  background: rgba(251, 113, 133, 0.1);
   color: #fb7185;
+}
+
+.pdf-error p {
+  margin: 0;
 }
 
 .visually-hidden {
