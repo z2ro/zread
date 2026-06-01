@@ -470,3 +470,165 @@ textarea:focus {
     min-height: 180px;
   }
 }
+
+.compact-hero {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.compact-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+.organize-page,
+.dashboard-page {
+  display: grid;
+  gap: 20px;
+}
+
+.organizer-tools,
+.chapter-list,
+.mode-warning {
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.tool-actions,
+.chapter-actions,
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.inline-field {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.chapter-editor-list,
+.chapter-dashboard-list,
+.study-reader-shell,
+.study-notes-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.chapter-editor {
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.mode-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mode-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+}
+
+.mode-card strong,
+.mode-warning strong {
+  color: var(--accent);
+}
+
+.mode-warning p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.chapter-dashboard-list {
+  margin-top: 20px;
+}
+
+.chapter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card-strong);
+}
+
+.chapter-row h3 {
+  margin-bottom: 6px;
+}
+
+.study-controls {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.block-focus .word-stage {
+  align-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.study-notes-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+}
+
+.summary-card blockquote {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--card-strong);
+  color: var(--text);
+}
+
+.completion-card {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 840px) {
+  .mode-guide,
+  .study-notes-grid,
+  .chapter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-actions,
+  .tool-actions,
+  .library-actions,
+  .sticky-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .study-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-actions {
+    position: static;
+  }
+}
+
+.selection-card {
+  padding: clamp(18px, 3vw, 28px);
+}
