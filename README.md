@@ -9,6 +9,15 @@ npm install
 npm run dev
 ```
 
+## Importação de PDF
+
+Na tela inicial, use **Importar PDF** para selecionar um arquivo `.pdf` local. A extração acontece inteiramente no navegador com `pdfjs-dist`: o arquivo é lido como `ArrayBuffer`, cada página é processada com `getTextContent()` e o texto extraído preenche automaticamente o editor e o título com o nome do arquivo.
+
+Limitações atuais:
+
+- PDFs escaneados ou baseados em imagem não têm texto extraível sem OCR.
+- Arquivos protegidos por senha ou corrompidos podem falhar na leitura.
+- Não há upload, backend, OCR ou visualizador completo de PDF neste MVP.
 
 ## Como rodar com Docker Compose
 

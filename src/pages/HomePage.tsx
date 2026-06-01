@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button } from '../components/Button';
 import { Library } from '../components/Library';
+import { PdfImporter } from '../components/PdfImporter';
 import { SettingsPanel } from '../components/SettingsPanel';
 import type { ReadingSettings, SavedText } from '../types/reading';
 import { tokenizeText } from '../utils/reading';
@@ -16,8 +17,17 @@ interface HomePageProps {
 export function HomePage({ settings, library, onSettingsChange, onStart, onOpenSaved }: HomePageProps) {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [pdfError, setPdfError] = useState('');
   const wordCount = useMemo(() => tokenizeText(content).length, [content]);
   const canStart = wordCount > 0;
+
+  const handlePdfTextExtracted = (text: string, extractedTitle?: string) => {
+    setContent(text);
+    setPdfError('');
+    if (extractedTitle) {
+      setTitle(extractedTitle);
+    }
+  };
 
   return (
     <main className="app-shell home-page">
@@ -47,6 +57,9 @@ export function HomePage({ settings, library, onSettingsChange, onStart, onOpenS
             onChange={(event) => setTitle(event.target.value)}
           />
         </label>
+
+        <PdfImporter onTextExtracted={handlePdfTextExtracted} onError={setPdfError} />
+        {pdfError ? <p className="form-error" role="alert">{pdfError}</p> : null}
 
         <label className="field-label">
           Texto

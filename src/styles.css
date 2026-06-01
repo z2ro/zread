@@ -363,6 +363,57 @@ textarea:focus {
   letter-spacing: -0.05em;
 }
 
+.pdf-importer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 22px;
+  background: var(--card-strong);
+}
+
+.pdf-importer h3 {
+  margin-bottom: 8px;
+}
+
+.pdf-importer p {
+  margin-bottom: 0;
+}
+
+.file-name,
+.status-message,
+.form-error {
+  margin-top: 10px;
+  font-weight: 800;
+}
+
+.file-name {
+  color: var(--text);
+}
+
+.success-message {
+  color: #22c55e;
+}
+
+.error-message,
+.form-error {
+  color: #fb7185;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (max-width: 840px) {
   .settings-panel,
   .stats-grid {
@@ -371,6 +422,7 @@ textarea:focus {
 
   .section-heading,
   .form-actions,
+  .pdf-importer,
   .reader-header,
   .speed-controls,
   .library-item {
