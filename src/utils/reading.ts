@@ -66,3 +66,47 @@ export function estimateReadingMinutes(wordCount: number, wpm: number): number {
 
   return wordCount / Math.max(1, wpm);
 }
+
+export interface ReadingBlock {
+  id: number;
+  text: string;
+  wordCount: number;
+}
+
+export function createMeaningBlocks(text: string): ReadingBlock[] {
+  const normalized = text.replace(/\r\n/g, '\n').trim();
+  if (!normalized) {
+    return [];
+  }
+
+  const sentences = normalized
+    .split(/(?<=[.!?…])\s+|\n{2,}/u)
+    .map((sentence) => sentence.replace(/\s+/gu, ' ').trim())
+    .filter(Boolean);
+
+  const blocks: string[] = [];
+  let buffer = '';
+  let bufferWords = 0;
+
+  sentences.forEach((sentence) => {
+    const words = sentence.match(WORD_PATTERN)?.length ?? 0;
+    if (buffer && bufferWords + words > 32) {
+      blocks.push(buffer);
+      buffer = sentence;
+      bufferWords = words;
+      return;
+    }
+    buffer = buffer ? `${buffer} ${sentence}` : sentence;
+    bufferWords += words;
+  });
+
+  if (buffer) {
+    blocks.push(buffer);
+  }
+
+  return blocks.map((block, index) => ({
+    id: index,
+    text: block,
+    wordCount: block.match(WORD_PATTERN)?.length ?? 0,
+  }));
+}

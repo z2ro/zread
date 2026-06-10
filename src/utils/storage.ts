@@ -1,4 +1,5 @@
-import type { ReadingSettings, SavedText } from '../types/reading';
+import type { Chapter, ReadingSettings, SavedText } from '../types/reading';
+import { createChapter } from './chapters';
 
 export const DEFAULT_SETTINGS: ReadingSettings = {
   wpm: 300,
@@ -40,9 +41,41 @@ export function saveSettings(settings: ReadingSettings): void {
   writeJson(SETTINGS_KEY, settings);
 }
 
-export function loadLibrary(): SavedText[] {
-  return readJson<SavedText[]>(LIBRARY_KEY, []);
+
+function migrateChapter(raw: Partial<Chapter> | undefined, index: number, fallbackContent: string): Chapter {
+  return {
+    ...createChapter(raw?.title ?? `Capítulo ${index + 1}`, raw?.content ?? fallbackContent),
+    ...raw,
+    id: raw?.id ?? crypto.randomUUID(),
+    title: raw?.title ?? `Capítulo ${index + 1}`,
+    content: raw?.content ?? fallbackContent,
+    wordCount: Number(raw?.wordCount ?? createChapter(raw?.title ?? `Capítulo ${index + 1}`, raw?.content ?? fallbackContent).wordCount),
+    status: raw?.status ?? 'not-started',
+    notes: raw?.notes ?? '',
+    importantSnippets: raw?.importantSnippets ?? [],
+    reflection: raw?.reflection ?? {},
+    updatedAt: raw?.updatedAt ?? new Date().toISOString(),
+  };
 }
+
+function migrateSavedText(raw: SavedText): SavedText {
+  const chapters = Array.isArray(raw.chapters) && raw.chapters.length > 0
+    ? raw.chapters.map((chapter, index) => migrateChapter(chapter, index, raw.content))
+    : [migrateChapter(undefined, 0, raw.content)];
+
+  return {
+    ...raw,
+    chapters,
+    wordCount: Number(raw.wordCount ?? chapters.reduce((total, chapter) => total + chapter.wordCount, 0)),
+    createdAt: raw.createdAt ?? new Date().toISOString(),
+    lastReadAt: raw.lastReadAt ?? raw.createdAt ?? new Date().toISOString(),
+  };
+}
+
+export function loadLibrary(): SavedText[] {
+  return readJson<SavedText[]>(LIBRARY_KEY, []).map(migrateSavedText);
+}
+
 
 export function saveLibrary(texts: SavedText[]): void {
   writeJson(LIBRARY_KEY, texts);

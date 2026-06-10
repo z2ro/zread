@@ -12,9 +12,10 @@ interface HomePageProps {
   onSettingsChange: (settings: ReadingSettings) => void;
   onStart: (title: string, content: string) => void;
   onOpenSaved: (item: SavedText) => void;
+  onOpenLegacyReader: (item: SavedText) => void;
 }
 
-export function HomePage({ settings, library, onSettingsChange, onStart, onOpenSaved }: HomePageProps) {
+export function HomePage({ settings, library, onSettingsChange, onStart, onOpenSaved, onOpenLegacyReader }: HomePageProps) {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const wordCount = useMemo(() => tokenizeText(content).length, [content]);
@@ -34,10 +35,10 @@ export function HomePage({ settings, library, onSettingsChange, onStart, onOpenS
   return (
     <main className="app-shell home-page">
       <section className="hero card">
-        <p className="eyebrow">zread · MVP de leitura dinâmica</p>
-        <h1>Cole um texto e treine leitura em RSVP.</h1>
+        <p className="eyebrow">zread · estudo por capítulos</p>
+        <h1>Transforme textos em capítulos para explorar, estudar e revisar.</h1>
         <p className="hero-copy">
-          Leia uma palavra por vez, ajuste a velocidade durante a sessão e salve automaticamente seus textos no navegador.
+          Cole texto ou importe PDF, organize em capítulos e escolha o modo adequado: visão geral, compreensão profunda ou revisão.
         </p>
       </section>
 
@@ -45,7 +46,7 @@ export function HomePage({ settings, library, onSettingsChange, onStart, onOpenS
         <div className="section-heading">
           <div>
             <p className="eyebrow">Novo texto</p>
-            <h2>Preparar leitura</h2>
+            <h2>Preparar material</h2>
           </div>
           <span className="pill">{wordCount} palavras</span>
         </div>
@@ -73,14 +74,14 @@ export function HomePage({ settings, library, onSettingsChange, onStart, onOpenS
 
         <div className="form-actions">
           <Button type="button" variant="primary" disabled={!canStart} onClick={() => onStart(title, content)}>
-            Começar leitura
+            Organizar capítulos
           </Button>
-          <p className="muted">Configuração inicial: {settings.wpm} WPM.</p>
+          <p className="muted">Depois você escolherá entre Explorar, Estudar e Revisar. Configuração atual: {settings.wpm} WPM.</p>
         </div>
       </section>
 
       <SettingsPanel settings={settings} onChange={onSettingsChange} />
-      <Library items={library} onOpen={onOpenSaved} />
+      <Library items={library} onOpen={onOpenSaved} onOpenLegacyReader={onOpenLegacyReader} />
     </main>
   );
 }
